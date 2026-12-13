@@ -1,3 +1,7 @@
+# 已合并到 gamedog7/PCL
+
+这个仓库的源码已经并入主仓库 <https://github.com/gamedog7/PCL> 的 `android/` 目录，安卓版的构建、发布也都搬到了那边。本仓库保留为历史存档，不再更新。
+
 > [!IMPORTANT]
 > **这是 PCL 的第三方安卓版（PCL 安卓版），不是 Zalith Launcher 官方发布，也不是 PCL 官方发布。**
 > 启动内核来自 [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2)（PojavLauncher 启动核心），外观按 PCL 的蔚蓝档案蓝白风格调整。
