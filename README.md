@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **这是 PCL 的第三方安卓版（PCL 安卓版），不是 Zalith Launcher 官方发布，也不是 PCL 官方发布。**
+> 启动内核来自 [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2)（PojavLauncher 启动核心），外观按 PCL 的蔚蓝档案蓝白风格调整。
+> 下载：在 [gamedog7/PCL Releases](https://github.com/gamedog7/PCL/releases) 里找 `PCL-2.99.1.1-fork.N-android.apk`；Windows 版在同一个仓库发布。
+> 本项目遵循 GPL-3.0，可自由分发与修改，请保留原作者署名。
+
 # Zalith Launcher 2
 ![Downloads](https://img.shields.io/github/downloads/ZalithLauncher/ZalithLauncher2/total)
 [![Sponsor](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors)](https://afdian.com/a/MovTery)
