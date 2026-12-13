@@ -1670,4 +1670,14 @@
     <string name="note_weaver_wet">湿度</string>
     <string name="note_weaver_room_size">房间大小</string>
     <string name="note_weaver_damping">阻尼</string>
+    <string name="settings_launcher_mirror_custom">自定义镜像</string>
+    <string name="settings_launcher_mirror_custom_base_title">自定义镜像地址</string>
+    <string name="settings_launcher_mirror_custom_base_summary">仅在下载源选择“自定义镜像”时生效，地址需兼容 BMCLAPI 的路径格式</string>
+    <string name="settings_launcher_mirror_custom_base_label">镜像根地址</string>
+    <string name="download_game_addon_quad">四合一</string>
+    <string name="download_game_addon_derived">衍生版</string>
+    <string name="download_game_addon_derived_title">衍生加载器</string>
+    <string name="download_game_addon_derived_cleanroom">Cleanroom（Forge 1.12.2 社区分支）：到其官方仓库下载安装器后手动安装。</string>
+    <string name="download_game_addon_derived_fabric">Legacy Fabric、Babric（旧版本 Fabric 分支）：在上方 Fabric 分区里直接选择即可。</string>
+    <string name="download_game_addon_derived_quilt">Quilt（Fabric 兼容分支）：已在上方完整支持。</string>
 </resources>

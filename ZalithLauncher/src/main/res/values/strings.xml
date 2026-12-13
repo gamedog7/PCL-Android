@@ -3246,4 +3246,14 @@
     <string name="note_weaver_room_size">Room size</string>
     <!-- Parameter slider in the NoteWeaver reverb effect -->
     <string name="note_weaver_damping">Damping</string>
+    <string name="settings_launcher_mirror_custom">Custom Mirror</string>
+    <string name="settings_launcher_mirror_custom_base_title">Custom Mirror Address</string>
+    <string name="settings_launcher_mirror_custom_base_summary">Only used when the download source is set to Custom Mirror. The address must follow the BMCLAPI path layout.</string>
+    <string name="settings_launcher_mirror_custom_base_label">Mirror base URL</string>
+    <string name="download_game_addon_quad">All</string>
+    <string name="download_game_addon_derived">Derived</string>
+    <string name="download_game_addon_derived_title">Derived loaders</string>
+    <string name="download_game_addon_derived_cleanroom">Cleanroom (Forge 1.12.2 community branch): download the installer from its own repository and install it manually.</string>
+    <string name="download_game_addon_derived_fabric">Legacy Fabric and Babric (old-version Fabric branches): choose them in the Fabric section above.</string>
+    <string name="download_game_addon_derived_quilt">Quilt (Fabric-compatible branch): fully supported above.</string>
 </resources>

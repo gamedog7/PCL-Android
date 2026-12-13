@@ -29,6 +29,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -71,6 +73,7 @@ import com.movtery.zalithlauncher.game.version.installed.VersionsManager.isVersi
 import com.movtery.zalithlauncher.game.versioninfo.MinecraftVersion
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.AnimatedColumn
+import com.movtery.zalithlauncher.ui.components.CheckChip
 import com.movtery.zalithlauncher.ui.components.SimpleTextInputField
 import com.movtery.zalithlauncher.ui.components.animated
 import com.movtery.zalithlauncher.ui.components.rememberAnimatedContext
@@ -287,8 +290,59 @@ fun DownloadGameWithAddonScreen(
                     .verticalScrollWithBar(state = rememberScrollState()),
                 isVisible = isVisible
             ) {
+                var loaderFilter by remember { mutableStateOf(0) }
+
+                AnimatedItem { ctx ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState())
+                            .animated(ctx)
+                            .padding(vertical = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        CheckChip(
+                            selected = loaderFilter == 0,
+                            onClick = { loaderFilter = 0 },
+                            label = { Text(stringResource(R.string.download_game_addon_quad)) }
+                        )
+                        CheckChip(
+                            selected = loaderFilter == 1,
+                            onClick = { loaderFilter = 1 },
+                            label = { Text(ModLoader.FORGE.displayName) }
+                        )
+                        if (loaderSupports.isNeoForgeSupports) {
+                            CheckChip(
+                                selected = loaderFilter == 2,
+                                onClick = { loaderFilter = 2 },
+                                label = { Text(ModLoader.NEOFORGE.displayName) }
+                            )
+                        }
+                        if (loaderSupports.isFabricSupports) {
+                            CheckChip(
+                                selected = loaderFilter == 3,
+                                onClick = { loaderFilter = 3 },
+                                label = { Text(ModLoader.FABRIC.displayName) }
+                            )
+                        }
+                        if (loaderSupports.isQuiltSupports) {
+                            CheckChip(
+                                selected = loaderFilter == 4,
+                                onClick = { loaderFilter = 4 },
+                                label = { Text(ModLoader.QUILT.displayName) }
+                            )
+                        }
+                        CheckChip(
+                            selected = loaderFilter == 5,
+                            onClick = { loaderFilter = 5 },
+                            label = { Text(stringResource(R.string.download_game_addon_derived)) }
+                        )
+                    }
+                }
+
                 Spacer(Modifier)
 
+                if (loaderFilter == 0 || loaderFilter == 1) {
                 AnimatedItem { ctx ->
                     OptiFineList(
                         modifier = Modifier.animated(ctx),
@@ -297,7 +351,9 @@ fun DownloadGameWithAddonScreen(
                         addonList = viewModel.addonList
                     ) { viewModel.reloadOptiFine() }
                 }
+                }
 
+                if (loaderFilter == 0 || loaderFilter == 1) {
                 AnimatedItem { ctx ->
                     ForgeList(
                         modifier = Modifier.animated(ctx),
@@ -306,8 +362,9 @@ fun DownloadGameWithAddonScreen(
                         addonList = viewModel.addonList
                     ) { viewModel.reloadForge() }
                 }
+                }
 
-                if (loaderSupports.isNeoForgeSupports) {
+                if (loaderSupports.isNeoForgeSupports && (loaderFilter == 0 || loaderFilter == 2)) {
                     AnimatedItem { ctx ->
                         NeoForgeList(
                             modifier = Modifier.animated(ctx),
@@ -318,7 +375,7 @@ fun DownloadGameWithAddonScreen(
                     }
                 }
 
-                if (loaderSupports.isFabricSupports) {
+                if (loaderSupports.isFabricSupports && (loaderFilter == 0 || loaderFilter == 3)) {
                     AnimatedItem { ctx ->
                         Column(
                             modifier = Modifier
@@ -371,7 +428,7 @@ fun DownloadGameWithAddonScreen(
                     }
                 }
 
-                if (loaderSupports.isLegacyFabricSupports) {
+                if (loaderSupports.isLegacyFabricSupports && (loaderFilter == 0 || loaderFilter == 3)) {
                     AnimatedItem { ctx ->
                         Column(
                             modifier = Modifier
@@ -424,7 +481,7 @@ fun DownloadGameWithAddonScreen(
                     }
                 }
 
-                if (loaderSupports.isQuiltSupports) {
+                if (loaderSupports.isQuiltSupports && (loaderFilter == 0 || loaderFilter == 4)) {
                     AnimatedItem { ctx ->
                         Column(
                             modifier = Modifier
@@ -474,6 +531,35 @@ fun DownloadGameWithAddonScreen(
                             onValueChanged = { viewModel.refreshIcon() },
                             addonList = viewModel.addonList
                         ) { viewModel.reloadQuiltAPI() }
+                    }
+                }
+
+                if (loaderFilter == 5) {
+                    AnimatedItem { ctx ->
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .animated(ctx)
+                                .padding(bottom = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.download_game_addon_derived_title),
+                                style = MaterialTheme.typography.titleSmall
+                            )
+                            Text(
+                                text = stringResource(R.string.download_game_addon_derived_cleanroom),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            Text(
+                                text = stringResource(R.string.download_game_addon_derived_fabric),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            Text(
+                                text = stringResource(R.string.download_game_addon_derived_quilt),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
                     }
                 }
 

@@ -36,6 +36,7 @@ fun resolveMirrorPriority(source: MirrorSourceType, mainland: Boolean): MirrorPr
     when {
         source == MirrorSourceType.OFFICIAL -> MirrorPriority.OFFICIAL
         source == MirrorSourceType.MIRROR -> MirrorPriority.MIRROR_FIRST
+        source == MirrorSourceType.CUSTOM -> MirrorPriority.MIRROR_FIRST
         mainland -> MirrorPriority.MIRROR_FIRST
         else -> MirrorPriority.OFFICIAL
     }

@@ -21,21 +21,34 @@ package com.movtery.zalithlauncher.game.addons.mirror
 import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.utils.isChinaMainland
 
-private const val ROOT = "https://bmclapi2.bangbang93.com"
+private const val DEFAULT_ROOT = "https://bmclapi2.bangbang93.com"
 private const val NEOFORGED_MAVEN_ROOT = "https://maven.neoforged.net"
 private const val NEOFORGE_CDN_ROOT = "https://neoforged.forgecdn.net"
 
-enum class BMCLAPI(val url: String) {
-    BASE_URL(ROOT),
-    MAVEN("$ROOT/maven"),
-    ASSETS("$ROOT/assets"),
-    LIBRARIES("$ROOT/libraries")
+/**
+ * 当前生效的镜像根地址
+ * 默认 BMCLAPI 官方节点，选择“自定义镜像”时读取用户填写的地址
+ */
+fun mirrorRoot(): String {
+    val raw = LauncherSettings.customMirrorBase.getValue().trim()
+    if (raw.isEmpty()) return DEFAULT_ROOT
+    val normalized = if (raw.startsWith("http://") || raw.startsWith("https://")) raw else "https://$raw"
+    return normalized.trimEnd('/')
+}
+
+enum class BMCLAPI(private val path: String) {
+    BASE_URL(""),
+    MAVEN("/maven"),
+    ASSETS("/assets"),
+    LIBRARIES("/libraries");
+
+    val url: String get() = mirrorRoot() + path
 }
 
 /**
  * [Modified from HMCL](https://github.com/HMCL-dev/HMCL/blob/9aa1367/HMCLCore/src/main/java/org/jackhuang/hmcl/download/BMCLAPIDownloadProvider.java#L64-L83)
  */
-private val REPLACE_MIRROR_HOLDERS = mapOf(
+private fun replaceMirrorHolders(): Map<String, String> = mapOf(
     Pair(BMCLAPI.BASE_URL.url, BMCLAPI.BASE_URL.url),
     Pair("https://launchermeta.mojang.com", BMCLAPI.BASE_URL.url),
     Pair("https://piston-meta.mojang.com", BMCLAPI.BASE_URL.url),
@@ -80,7 +93,7 @@ fun String.mapBMCLMirrorUrls(
 
     if (!mainland) return listOfNotNull(this, neoForgeCDNUrl)
 
-    val mirrorUrl = REPLACE_MIRROR_HOLDERS.entries.firstOrNull { (origin, _) ->
+    val mirrorUrl = replaceMirrorHolders().entries.firstOrNull { (origin, _) ->
         this.startsWith(origin)
     }?.let { (origin, mirror) ->
         replaceFirst(origin, mirror)

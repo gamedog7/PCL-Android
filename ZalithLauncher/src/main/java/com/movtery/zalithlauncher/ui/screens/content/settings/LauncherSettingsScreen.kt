@@ -108,6 +108,7 @@ import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.ListSettin
 import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.SettingsCard
 import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.SettingsCardColumn
 import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.SwitchSettingsCard
+import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.TextInputSettingsCard
 import com.movtery.zalithlauncher.ui.systemLocaleStringResource
 import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 import com.movtery.zalithlauncher.ui.theme.cardColor
@@ -380,6 +381,15 @@ fun LauncherSettingsScreen(
                             items = MirrorSourceType.entries,
                             title = stringResource(R.string.settings_launcher_mirror_addon_platform_source_title),
                             getItemText = { stringResource(it.textRes) }
+                        )
+
+                        TextInputSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = LauncherSettings.customMirrorBase,
+                            title = stringResource(R.string.settings_launcher_mirror_custom_base_title),
+                            summary = stringResource(R.string.settings_launcher_mirror_custom_base_summary),
+                            label = stringResource(R.string.settings_launcher_mirror_custom_base_label)
                         )
                     }
 

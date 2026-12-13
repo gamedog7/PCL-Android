@@ -35,7 +35,13 @@ enum class MirrorSourceType(val textRes: Int) {
     /**
      * 尽量使用镜像源
      */
-    MIRROR(R.string.settings_launcher_mirror_mirror);
+    MIRROR(R.string.settings_launcher_mirror_mirror),
+
+    /**
+     * 使用自定义镜像地址
+     * 地址需兼容 BMCLAPI 的路径格式，在 设置 → 下载 → 自定义镜像地址 中填写
+     */
+    CUSTOM(R.string.settings_launcher_mirror_custom);
 
     companion object {
         /** 旧版枚举名到现名的映射，读取历史存档设置时兜底 */

@@ -132,4 +132,10 @@ object LauncherSettings : SettingsRegistry() {
         MirrorSourceType.AUTO,
         MirrorSourceType.LEGACY_NAMES
     )
+
+    /**
+     * 自定义镜像地址
+     * 选择“自定义镜像”下载源时生效，需兼容 BMCLAPI 的路径格式
+     */
+    val customMirrorBase = stringSetting("customMirrorBase", "https://bmclapi2.bangbang93.com")
 }
